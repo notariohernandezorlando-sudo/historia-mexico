@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe5d1">
+  <meta name="description" content="Explora ocho hitos de la historia de México entre 1845 y 1867 en una línea del tiempo interactiva con fichas y fuentes.">
+  <title>México en transformación · Cuaderno histórico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="wordmark" href="#inicio" aria-label="México en transformación, inicio">
+      <span class="wordmark-mark" aria-hidden="true">M</span>
+      <span><strong>México en transformación</strong><small>Cuaderno histórico · 1845—1867</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#cronologia">Línea del tiempo</a>
+    </nav>
+    <div class="sound-controls" aria-label="Controles de audio">
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" disabled>
+        <span class="sound-icon" aria-hidden="true">♪</span><span id="soundToggleLabel">Audio pendiente</span>
+      </button>
+      <audio id="pageSound" preload="auto" src="assets/audio/sonido-hojas.mp3"></audio>
+      <span class="visually-hidden" id="audioStatus" role="status" aria-live="polite">No hay un archivo de sonido válido. Vuelve a adjuntar un MP3 o WAV legible.</span>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> Historia de México · Siglo XIX</p>
+        <h1 id="heroTitle">Ocho páginas,<br><em>Un país en transformación</em></h1>
+        <p class="hero-intro">De la anexión de Texas a la República restaurada: sigue el hilo de ocho momentos que cambiaron territorio, gobierno y soberanía.</p>
+        <a class="primary-link" href="#cronologia">Abrir la línea del tiempo <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-image">
+        <img src="assets/images/portada_velasco.jpg" alt="Paisaje del Valle de México, pintura de José María Velasco" fetchpriority="high">
+        <figcaption>Una mirada al paisaje mexicano · José María Velasco, 1877</figcaption>
+      </figure>
+      <div class="hero-stamp" aria-hidden="true"><span>Archivo</span><strong>1845<br>—<br>1867</strong><span>Ocho hitos</span></div>
+    </section>
+
+    <section class="timeline-section section-wrap" id="cronologia" aria-labelledby="timelineTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Índice de acontecimientos</p>
+          <h2 id="timelineTitle">La ruta, en orden</h2>
+        </div>
+      </div>
+      <ol class="timeline-list" id="timelineList" aria-label="Ocho acontecimientos en orden cronológico"></ol>
+    </section>
+
+    <section class="reading-section section-wrap" aria-labelledby="readingTitle">
+      <div class="reading-label">
+        <p class="eyebrow">Cuaderno de historia</p>
+        <h2 id="readingTitle">Abre una ficha</h2>
+      </div>
+      <div class="book-shell" id="bookShell" aria-label="Libro interactivo de historia">
+        <div class="book-spread" id="bookSpread">
+          <figure class="image-page">
+            <img id="eventImage" src="assets/images/texas_1844.jpg" alt="Documento del Senado de Estados Unidos sobre el tratado de anexión de Texas, 1844">
+            <figcaption id="imageCaption">Documento del Senado de EE. UU. sobre el tratado de anexión de Texas, 1844. Archivo público.</figcaption>
+          </figure>
+          <article class="story-page" id="storyPage" aria-live="polite" aria-atomic="true">
+            <div class="page-topline"><span id="eventEra">Cuaderno I · Expansión y guerra</span><span id="eventNumber">01 / 08</span></div>
+            <p class="event-date" id="eventDate">29 de diciembre de 1845</p>
+            <h3 id="eventTitle">Anexión de Texas</h3>
+            <p class="event-summary" id="eventSummary">El Congreso estadounidense autorizó la anexión en marzo de 1845 y el 29 de diciembre Texas fue admitido como estado. No fue una independencia: la República texana se había separado de México en 1836.</p>
+            <div class="fact-block">
+              <h4>Personajes principales</h4>
+              <p id="eventPeople">James K. Polk, presidente de EE. UU.; Anson Jones, último presidente de Texas.</p>
+            </div>
+            <div class="fact-block consequence-block">
+              <h4>Consecuencia e importancia</h4>
+              <p id="eventConsequence">Texas quedó integrado a la Unión; el traspaso formal del gobierno llegó el 19 de febrero de 1846. Fue el primer eslabón de la expansión que condujo a la guerra con México.</p>
+            </div>
+            <aside class="context-note" id="eventNote" hidden></aside>
+            <div class="source-row"><span>Fuentes</span><div id="eventSources"></div></div>
+            <a class="return-link" href="#cronologia">← Volver al índice</a>
+          </article>
+          <div class="page-flip" id="pageFlip" aria-hidden="true"><div class="page-flip-front"></div><div class="page-flip-back"></div></div>
+        </div>
+        <div class="book-controls">
+          <button class="page-button page-previous" id="previousEvent" type="button" aria-label="Ir al acontecimiento anterior">← <span>Anterior</span></button>
+          <div class="page-progress" aria-live="polite"><span id="progressLabel">Página 1 de 8</span><span class="progress-track"><span id="progressFill"></span></span></div>
+          <button class="page-button page-next" id="nextEvent" type="button" aria-label="Ir al siguiente acontecimiento"><span>Siguiente</span> →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-wordmark" href="#inicio"><span class="wordmark-mark" aria-hidden="true">M</span><span><strong>México en transformación</strong><small>Una línea del tiempo para leer el siglo XIX.</small></span></a>
+    <span>1845—1867 · Fuentes históricas enlazadas en cada ficha</span>
+    <a href="#inicio" class="back-top">Volver arriba ↑</a>
+    <span class="author-credit">Salma Guadalupe Vásquez Romero · Mantenimiento industrial 5-C</span>
+  </footer>
+</body>
+</html>
